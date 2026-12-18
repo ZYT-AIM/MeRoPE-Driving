@@ -15,7 +15,7 @@ export WAN="$PWD/../Wan2.2-TI2V-5B-Diffusers"
 hf download Wan-AI/Wan2.2-TI2V-5B-Diffusers --local-dir "$WAN"
 ```
 
-Place the desired MeRoPE DiT file in this directory. The files are distributed separately from the source. Check each file against [weights.sha256](../weights.sha256) with `sha256sum --check --ignore-missing weights.sha256`. Inference uses Wan's tokenizer, text encoder and VAE. Training also needs its transformer.
+For inference, [download and verify a MeRoPE checkpoint](../README.md#download-weights) from [Hugging Face](https://huggingface.co/ZYT-AI/MeRoPE#driving). Inference uses Wan's tokenizer, text encoder and VAE. Training also needs its transformer.
 
 Use Bash and run the remaining commands in the same environment. Training from Wan does not require MeRoPE weights. See [paper data](data.md) or [five-source data](five-data.md) for the Waymo reader. Only the [WorldEngine renderer](worldengine.md) needs the extra SimEngine and gsplat dependencies.
 

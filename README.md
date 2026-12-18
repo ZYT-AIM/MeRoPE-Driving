@@ -1,6 +1,6 @@
 # MeRoPE-Driving
 
-[Project](https://qiaozhijian.github.io/merope/) · [Core and citation](https://github.com/ZYT-AIM/MeRoPE#citation) · [Video demos](#video-demos) · [Run the demo](#run-the-demo)
+[Project](https://qiaozhijian.github.io/merope/) · [Core and citation](https://github.com/ZYT-AIM/MeRoPE#citation) · [Weights](#download-weights) · [Video demos](#video-demos) · [Run the demo](#run-the-demo)
 
 Train, generate and evaluate camera-controlled videos with Wan2.2 and MeRoPE. The **20k** checkpoint corresponds to the paper. The **245k** checkpoint supports generation with or without four reference images. We trained the original models with [FastVideo](https://github.com/hao-ai-lab/FastVideo). This repository uses PyTorch FSDP2 and [Diffusers](https://github.com/huggingface/diffusers).
 
@@ -24,6 +24,18 @@ Both checkpoints use the same [MeRoPE](https://github.com/ZYT-AIM/MeRoPE) camera
 | --- | --- | --- | --- | --- | --- |
 | Driving 20k and 245k | Wan2.2 TI2V-5B | 1, 3, …, 29 | 6 × 128 | 36 disparity + 36 rotation + 24 translation + 16 time + 8 x + 8 y | 48 |
 
+## Download weights
+
+After [installation](docs/install.md), run these commands in the MeRoPE-Driving directory. Choose `MeRoPE-Driving-20k.safetensors` for the paper or `MeRoPE-Driving-245k.safetensors` for generation with or without reference images. Each file is a full DiT (10.28 GB).
+
+Both [Driving checkpoints on Hugging Face](https://huggingface.co/ZYT-AI/MeRoPE#driving) are for **non-commercial use only**. The [Waymo agreement](https://huggingface.co/ZYT-AI/MeRoPE/blob/main/licenses/Waymo.txt) applies to downstream use and modification.
+
+```bash
+MODEL=MeRoPE-Driving-20k.safetensors
+hf download ZYT-AI/MeRoPE "$MODEL" licenses/Waymo.txt licenses/Apache-2.0.txt --local-dir .
+sha256sum --check --ignore-missing weights.sha256
+```
+
 ## Reproduction
 
 Run the commands from the repository root. [`driving/data/`](driving/data/) prepares inputs and evaluation windows. [`driving/train.py`](driving/train.py) trains the paper model. [`driving/five/`](driving/five/) contains the five-source data pipeline and trainer. Both checkpoints share [generation](driving/generate.py) and [evaluation](driving/evaluate.py).
@@ -39,7 +51,7 @@ Obtain the datasets from their publishers. The scripts prepare local windows, ca
 
 ## Run the demo
 
-Follow [installation](docs/install.md), then place `MeRoPE-Driving-20k.safetensors` in this directory or use [your own DiT](docs/training.md). Use a front-facing video you have permission to process, with at least 49 frames at 10 Hz and both dimensions divisible by 32. The example uses the first 49 frames and writes a new directory. Add `--camera clip.npz` to use your own calibration. Otherwise the example simulates a 90° pinhole camera moving forward at 5 m/s.
+[Download the 20k checkpoint](#download-weights) or use [your own DiT](docs/training.md). Use a front-facing video you have permission to process, with at least 49 frames at 10 Hz and both dimensions divisible by 32. The example uses the first 49 frames and writes a new directory. Add `--camera clip.npz` to use your own calibration. Otherwise the example simulates a 90° pinhole camera moving forward at 5 m/s.
 
 ```bash
 python -m driving.data.prepare --video clip.mp4 --output output/input
