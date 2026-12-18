@@ -1,0 +1,11 @@
+__pycache__/
+/output/
+*.safetensors
+/data/
+/datasets/
+*.npy
+*.npz
+*.mp4
+*.jsonl
+counts.json
+windows.json
