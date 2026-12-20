@@ -68,7 +68,9 @@ def geometry(row, height, width, references=False):
             k = np.concatenate((k, data["reference_K"]))
             d = np.concatenate((d, data["reference_distortion"]))
         if "rays" in data:
-            rays = data["rays"][indices]
+            # Align frame zero with the pose window and keep references at the tail.
+            scene_rays = data["rays"][row.get("start", 0):]
+            rays = scene_rays[indices]
         else:
             rays = patch_rays(k[indices], d[indices], height, width)
     relative = np.linalg.inv(pose[0].astype(np.float64)) @ pose[indices]
